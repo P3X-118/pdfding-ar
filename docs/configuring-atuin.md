@@ -18,23 +18,23 @@ SPDX-FileCopyrightText: 2024 - 2025 Suguru Hirahara
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-# Setting up Atuin server
+# Setting up PdfDing
 
 This is an [Ansible](https://www.ansible.com/) role which installs an [Atuin](https://atuin.sh/) server to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
-Atuin server is an optional data synchronization server for Atuin, which replaces your existing shell history with a SQLite database to enable faster history search. The server can synchronize the shell history among your computers in the end-to-end encrypted form.
+PdfDing is an optional data synchronization server for Atuin, which replaces your existing shell history with a SQLite database to enable faster history search. The server can synchronize the shell history among your computers in the end-to-end encrypted form.
 
 See the project's [documentation](https://docs.atuin.sh/) to learn what Atuin does and why it might be useful to you.
 
 ## Prerequisites
 
-To run an Atuin server it is necessary to prepare a database. You can use [Postgres](https://www.postgresql.org/) or [SQLite](https://www.sqlite.org/). The SQLite database file will be automatically created by the service if it is enabled.
+To run an PdfDing it is necessary to prepare a database. You can use [Postgres](https://www.postgresql.org/) or [SQLite](https://www.sqlite.org/). The SQLite database file will be automatically created by the service if it is enabled.
 
 If you are looking for an Ansible role for Postgres, you can check out [this role (ansible-role-postgres)](https://github.com/mother-of-all-self-hosting/ansible-role-postgres) maintained by the [Mother-of-All-Self-Hosting (MASH)](https://github.com/mother-of-all-self-hosting) team.
 
 ## Adjusting the playbook configuration
 
-To enable the Atuin server with this role, add the following configuration to your `vars.yml` file.
+To enable the PdfDing with this role, add the following configuration to your `vars.yml` file.
 
 **Note**: the path should be something like `inventory/host_vars/mash.example.com/vars.yml` if you use the [MASH Ansible playbook](https://github.com/mother-of-all-self-hosting/mash-playbook).
 
@@ -56,7 +56,7 @@ atuin_enabled: true
 
 ### Set the hostname
 
-To enable the Atuin server you need to set the hostname as well. To do so, add the following configuration to your `vars.yml` file. Make sure to replace `example.com` with your own value.
+To enable the PdfDing you need to set the hostname as well. To do so, add the following configuration to your `vars.yml` file. Make sure to replace `example.com` with your own value.
 
 ```yaml
 atuin_hostname: "example.com"
@@ -64,7 +64,7 @@ atuin_hostname: "example.com"
 
 After adjusting the hostname, make sure to adjust your DNS records to point the domain to your server.
 
-**Note**: hosting the Atuin server under a subpath (by configuring the `atuin_path_prefix` variable) does not seem to be possible due to Atuin's technical limitations.
+**Note**: hosting the PdfDing under a subpath (by configuring the `atuin_path_prefix` variable) does not seem to be possible due to Atuin's technical limitations.
 
 ### Specify database
 
@@ -102,7 +102,7 @@ If you use the MASH playbook, the shortcut commands with the [`just` program](ht
 
 ## Usage
 
-After running the command for installation, Atuin server becomes available at the specified hostname like `https://example.com`.
+After running the command for installation, PdfDing becomes available at the specified hostname like `https://example.com`.
 
 To get started, [install Atuin](https://docs.atuin.sh/guide/installation/) on your local computer if it is not yet available there, and proceed to configure synchronization.
 
