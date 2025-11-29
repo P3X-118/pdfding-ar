@@ -4,27 +4,27 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-- name: Check existence of Atuin systemd service
+- name: Check existence of PdfDing systemd service
   ansible.builtin.stat:
     path: "{{ devture_systemd_docker_base_systemd_path }}/{{ atuin_identifier }}.service"
   register: atuin_service_stat
 
-- name: Uninstall Atuin systemd services and files
+- name: Uninstall PdfDing systemd services and files
   when: atuin_service_stat.stat.exists | bool
   block:
-    - name: Ensure Atuin systemd service is stopped
+    - name: Ensure PdfDing systemd service is stopped
       ansible.builtin.service:
         name: "{{ atuin_identifier }}"
         state: stopped
         enabled: false
         daemon_reload: true
 
-    - name: Ensure Atuin systemd service does not exist
+    - name: Ensure PdfDing systemd service does not exist
       ansible.builtin.file:
         path: "{{ devture_systemd_docker_base_systemd_path }}/{{ atuin_identifier }}.service"
         state: absent
 
-    - name: Ensure Atuin support files do not exist
+    - name: Ensure PdfDing support files do not exist
       ansible.builtin.file:
         path: "{{ atuin_base_path }}/{{ item }}"
         state: absent
@@ -32,32 +32,32 @@
         - env
         - labels
 
-    - name: Ensure Atuin image source files path does not exist
+    - name: Ensure PdfDing image source files path does not exist
       ansible.builtin.file:
         path: "{{ atuin_container_image_self_build_src_files_path }}"
         state: absent
 
-    - name: Ensure Atuin local data path does not exist if empty
+    - name: Ensure PdfDing local data path does not exist if empty
       ansible.builtin.command:
         cmd: "rmdir {{ atuin_config_path }}"
       register: atuin_config_path_deletion_result
       changed_when: atuin_config_path_deletion_result.rc == 0
       failed_when: false
 
-    - name: Ensure Atuin base path does not exist if empty
+    - name: Ensure PdfDing base path does not exist if empty
       ansible.builtin.command:
         cmd: "rmdir {{ atuin_base_path }}"
       register: atuin_base_path_deletion_result
       changed_when: atuin_base_path_deletion_result.rc == 0
       failed_when: false
 
-    - name: Ensure Atuin container network does not exist via community.docker.docker_network
+    - name: Ensure PdfDing container network does not exist via community.docker.docker_network
       when: devture_systemd_docker_base_container_network_creation_method == 'ansible-module'
       community.docker.docker_network:
         name: "{{ atuin_container_network }}"
         state: absent
 
-    - name: Ensure Atuin container network does not exist via ansible.builtin.command
+    - name: Ensure PdfDing container network does not exist via ansible.builtin.command
       when: devture_systemd_docker_base_container_network_creation_method == 'command'
       ansible.builtin.command:
         cmd: >-
@@ -66,13 +66,13 @@
       register: network_deletion_result
       changed_when: atuin_container_network in network_deletion_result.stdout
 
-- name: Check existence of Atuin local data path
+- name: Check existence of PdfDing local data path
   ansible.builtin.stat:
     path: "{{ atuin_config_path }}"
   register: atuin_config_path_stat
 
 # We just want to notify the user. Deleting data is too destructive.
-- name: Notify if Atuin local data remains
+- name: Notify if PdfDing local data remains
   when: atuin_config_path_stat.stat.exists | bool
   ansible.builtin.set_fact:
     devture_playbook_runtime_messages_list: |
@@ -80,6 +80,6 @@
         devture_playbook_runtime_messages_list | default([])
         +
         [
-          "Note: As the local Atuin instance has been removed, some old data remains in `" + atuin_config_path + "`. Feel free to delete it."
+          "Note: As the local PdfDing instance has been removed, some old data remains in `" + atuin_config_path + "`. Feel free to delete it."
         ]
       }}

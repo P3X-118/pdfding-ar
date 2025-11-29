@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-- name: Perform Atuin installation tasks
+- name: Perform PdfDing installation tasks
   when: atuin_enabled | bool
   tags:
     - setup-all
@@ -12,16 +12,16 @@
     - install-all
     - install-atuin
   block:
-    - name: Validate Atuin configuration
+    - name: Validate PdfDing configuration
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
-    - name: Install Atuin
+    - name: Install PdfDing
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
 
-- name: Perform Atuin uninstallation tasks
+- name: Perform PdfDing uninstallation tasks
   when: not atuin_enabled | bool
   tags:
     - setup-all
     - setup-atuin
   block:
-    - name: Uninstall Atuin
+    - name: Uninstall PdfDing
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"

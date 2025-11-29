@@ -6,7 +6,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-- name: Fail if required Atuin settings not defined
+- name: Fail if required PdfDing settings not defined
   ansible.builtin.fail:
     msg: >-
       You need to define a required configuration setting (`{{ item }}`).
@@ -19,13 +19,13 @@
     - atuin_container_network
     - atuin_database_type
 
-- name: Fail if Atuin database type is invalid
+- name: Fail if PdfDing database type is invalid
   ansible.builtin.fail:
     msg: >-
       atuin_database_type must be 'postgres' or 'sqlite'.
   when: "atuin_database_type not in ['postgres', 'sqlite']"
 
-- name: Fail if required Atuin + Postgres integration settings not defined
+- name: Fail if required PdfDing + Postgres integration settings not defined
   ansible.builtin.fail:
     msg: >-
       You need to define a required configuration setting (`{{ item }}`) when `atuin_database_type` is `postgres`
@@ -37,7 +37,7 @@
 - name: Run if Traefik is enabled
   when: atuin_container_labels_traefik_enabled | bool
   block:
-    - name: Fail if Traefik settings required for Atuin are not defined
+    - name: Fail if Traefik settings required for PdfDing are not defined
       ansible.builtin.fail:
         msg: >-
           You need to define a required configuration setting (`{{ item }}`).
@@ -50,7 +50,7 @@
       ansible.builtin.fail:
         msg: >-
           atuin_container_labels_traefik_path_prefix (`{{ atuin_container_labels_traefik_path_prefix }}`) must be `/`.
-          Atuin does not support hosting under a subpath yet.
+          PdfDing does not support hosting under a subpath yet.
       when: "atuin_container_labels_traefik_path_prefix != '/'"
 
     # We ensure it doesn't end with a slash, because we handle both (slash and no-slash).
