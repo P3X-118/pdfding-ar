@@ -88,6 +88,36 @@ Set `sqlite` to use SQLite. The SQLite database is stored in the directory speci
 
 For other settings, check variables such as `pdfding_database_*` on [`defaults/main.yml`](../defaults/main.yml).
 
+### Configuring a SMTP mailer (optional)
+
+You can configure a SMTP mailer to enable email functions such as password recovery.
+
+To configure it, add the following configuration to your `vars.yml` file as below (adapt to your needs):
+
+```yaml
+pdfding_environment_variables_email_backend: SMTP
+
+# Specify SMTP server hostname
+pdfding_environment_variables_smtp_host: ""
+
+# Specify SMTP server port
+pdfding_environment_variables_smtp_port: 587
+
+# Specify SMTP server username
+pdfding_environment_variables_smtp_user: ""
+
+# Specify SMTP server password
+pdfding_environment_variables_smtp_password: ""
+
+# Specify the email address that emails will be sent from
+pdfding_environment_variables_email_address: ""
+```
+
+See [this page](https://docs.pdfding.com/configuration/email/) on the official documentation for details.
+
+>[!NOTE]
+> Without setting an authentication method such as DKIM, SPF, and DMARC for your hostname, emails are most likely to be quarantined as spam at recipient's mail servers. If you have set up a mail server with the [MASH project's exim-relay Ansible role](https://github.com/mother-of-all-self-hosting/ansible-role-exim-relay), you can enable DKIM signing with it. Refer [its documentation](https://github.com/mother-of-all-self-hosting/ansible-role-exim-relay/blob/main/docs/configuring-exim-relay.md#enable-dkim-support-optional) for details.
+
 ### Setting default theme and color (optional)
 
 You can customize the default theme and its color by adding the following configuration to your `vars.yml` file:

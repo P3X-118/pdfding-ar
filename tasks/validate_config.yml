@@ -35,6 +35,24 @@
     - pdfding_database_hostname
     - pdfding_database_password
 
+- name: Fail if PdfDing server mailer driver is invalid
+  ansible.builtin.fail:
+    msg: >-
+      pdfding_environment_variables_email_backend must be 'CONSOLE' or 'SMTP'
+  when: "pdfding_environment_variables_email_backend not in ['CONSOLE', 'SMTP']"
+
+- name: Run if mailer is set to SMTP
+  when: pdfding_environment_variables_email_backend == 'SMTP'
+  block:
+    - name: Fail if mailer setting is missing
+      ansible.builtin.fail:
+        msg: >-
+          You need to define a required configuration setting (`{{ item }}`) to correctly set up the SMTP mailer.
+      when: "lookup('vars', item, default='') | string | length == 0"
+      with_items:
+        - pdfding_environment_variables_smtp_host
+        - pdfding_environment_variables_email_address
+
 - name: Run if Traefik is enabled
   when: pdfding_container_labels_traefik_enabled | bool
   block:
