@@ -56,7 +56,7 @@ pdfding_container_http_host_bind_port: ""
 pdfding_container_network: "{{ pdfding_identifier }}"
 
 # The port number in the container
-pdfding_container_http_port: 8888
+pdfding_container_http_port: 8000
 
 # A list of additional container networks that the container would be connected to.
 # The role does not create these networks, so make sure they already exist.
