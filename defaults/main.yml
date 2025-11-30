@@ -198,10 +198,14 @@ pdfding_environment_variables_csrf_cookie_secure: true
 
 pdfding_environment_variables_session_cookie_secure: true
 
+# Control if account creation by users is disabled
+pdfding_environment_variables_disable_user_signup: true
+
 pdfding_environment_variables_secret_key: ""
 
-# Control if registration is allowed
-pdfding_environment_variables_disable_user_signup: false
+# Specify log level
+# Valid values: DEBUG, ERROR, INFO, WARNING
+pdfding_environment_variables_log_level: ERROR
 
 # Specify mailer driver
 # Valid values: console, smtp
@@ -230,13 +234,6 @@ pdfding_environment_variables_smtp_use_ssl: false
 
 # Control if email address verification is required
 pdfding_environment_variables_account_email_verification: true
-
-# Specify log level
-# Valid values: DEBUG, ERROR, INFO, WARNING
-pdfding_environment_variables_log_level: ERROR
-
-# Control if account creation by users is disabled
-pdfding_environment_variables_disable_user_signup: true
 
 # Specify the default theme
 # Valid values: creme, dark, light, creme, system
