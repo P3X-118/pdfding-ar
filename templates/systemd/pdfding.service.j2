@@ -44,8 +44,7 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       {% for arg in pdfding_container_extra_arguments %}
       {{ arg }} \
       {% endfor %}
-      {{ pdfding_container_image_self_build_name if pdfding_container_image_self_build else pdfding_container_image }} \
-      server start
+      {{ pdfding_container_image_self_build_name if pdfding_container_image_self_build else pdfding_container_image }}
 
 {% for network in pdfding_container_additional_networks %}
 ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} network connect {{ network }} {{ pdfding_identifier }}
