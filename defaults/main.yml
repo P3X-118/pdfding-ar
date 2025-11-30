@@ -198,6 +198,8 @@ pdfding_environment_variables_csrf_cookie_secure: true
 
 pdfding_environment_variables_session_cookie_secure: true
 
+pdfding_environment_variables_secret_key: ""
+
 # Control if registration is allowed
 pdfding_environment_variables_disable_user_signup: false
 

@@ -66,6 +66,14 @@ After adjusting the hostname, make sure to adjust your DNS records to point the 
 
 **Note**: hosting the PdfDing under a subpath (by configuring the `pdfding_path_prefix` variable) does not seem to be possible due to PdfDing's technical limitations.
 
+### Set a random string for encryption key
+
+You also need to specify a random string for securing signed data. To do so, add the following configuration to your `vars.yml` file. The value can be generated with `pwgen -s 64 1` or in another way.
+
+```yaml
+pdfding_environment_variables_secret_key: YOUR_SECRET_KEY_HERE
+```
+
 ### Specify database
 
 It is necessary to select database used by PdfDing from Postgres and SQLite.

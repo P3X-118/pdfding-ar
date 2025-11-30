@@ -18,6 +18,7 @@
     - pdfding_path_prefix
     - pdfding_container_network
     - pdfding_database_type
+    - pdfding_environment_variables_secret_key
 
 - name: Fail if PdfDing database type is invalid
   ansible.builtin.fail:
