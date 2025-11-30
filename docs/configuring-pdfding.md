@@ -22,9 +22,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 This is an [Ansible](https://www.ansible.com/) role which installs [PdfDing](https://www.pdfding.com/) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
-PdfDing is an optional data synchronization server for PdfDing, which replaces your existing shell history with a SQLite database to enable faster history search. The server can synchronize the shell history among your computers in the end-to-end encrypted form.
+PdfDing is a self-hosted PDF manager, viewer and editor, which offers a seamless user experience on multiple devices.
 
-See the project's [documentation](https://docs.pdfding.sh/) to learn what PdfDing does and why it might be useful to you.
+See the project's [documentation](https://docs.pdfding.com/) to learn what PdfDing does and why it might be useful to you.
 
 ## Prerequisites
 
@@ -87,6 +87,14 @@ pdfding_database_type: postgres
 Set `sqlite` to use SQLite. The SQLite database is stored in the directory specified with `pdfding_db_path`.
 
 For other settings, check variables such as `pdfding_database_*` on [`defaults/main.yml`](../defaults/main.yml).
+
+### Enabling signing up
+
+By default this role is configured to disable signing up for an account on the service. To enable it, add the following configuration to your `vars.yml` file:
+
+```yaml
+pdfding_environment_variables_disable_user_signup: false
+```
 
 ### Configuring a SMTP mailer (optional)
 
@@ -162,32 +170,11 @@ If you use the MASH playbook, the shortcut commands with the [`just` program](ht
 
 After running the command for installation, PdfDing becomes available at the specified hostname like `https://example.com`.
 
-To get started, [install PdfDing](https://docs.pdfding.sh/guide/installation/) on your local computer if it is not yet available there, and proceed to configure synchronization.
+To get started, open the URL with a web browser, and register the account.
 
-### Installing PdfDing
-
-To install PdfDing on your local computer, have a look at [this guide](https://docs.pdfding.sh/guide/installation/).
-
-You also probably wish to import the existing shell history, which requires running a command for it. See [this page](https://docs.pdfding.sh/guide/import/) for details about how to do so.
-
->[!NOTE]
-> In some cases, you might get the error that `$ATUIN_SESSION` cannot be found in the environment even if the installation script was used. The error can be fixed by [installing the shell plugin](https://docs.pdfding.sh/guide/installation/#installing-the-shell-plugin).
-
-### Configuring synchronization
-
-You can consult [this page](https://docs.pdfding.sh/guide/sync/) on the documentation about how to configure synchronization.
-
-Before registering a user, **make sure to edit `sync_address` on the configuration file** , so that the local PdfDing instance is pointed to the synchronization server. See [this page](https://docs.pdfding.sh/self-hosting/usage/) on the official documentation for details.
-
-Note that the role is configured to disable user registration by default. To enable it, add the following configuration to your `vars.yml` file:
-
-```yaml
-pdfding_environment_variables_disable_user_signup: false
-```
+Since account registration is disabled by default, you need to enable it first by setting `pdfding_environment_variables_disable_user_signup` to `false` temporarily in order to create your own account.
 
 ## Troubleshooting
-
-The FAQ page is available at <https://docs.pdfding.sh/faq/>.
 
 ### Check the service's logs
 
