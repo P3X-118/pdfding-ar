@@ -76,7 +76,7 @@ To use Postgres, add the following configuration to your `vars.yml` file:
 pdfding_database_type: postgres
 ```
 
-Set `sqlite` to use SQLite. The SQLite database is stored in the directory specified with `pdfding_config_path`.
+Set `sqlite` to use SQLite. The SQLite database is stored in the directory specified with `pdfding_db_path`.
 
 For other settings, check variables such as `pdfding_database_*` on [`defaults/main.yml`](../defaults/main.yml).
 

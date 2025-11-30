@@ -14,7 +14,8 @@ pdfding_enabled: true
 
 pdfding_identifier: pdfding
 pdfding_base_path: "/{{ pdfding_identifier }}"
-pdfding_config_path: "{{ pdfding_base_path }}/config"
+pdfding_db_path: "{{ pdfding_base_path }}/db"
+pdfding_media_path: "{{ pdfding_base_path }}/media"
 
 # renovate: datasource=docker depName=mrmn/pdfding
 pdfding_version: v1.4.1

@@ -13,7 +13,8 @@
     group: "{{ pdfding_gid }}"
   with_items:
     - "{{ pdfding_base_path }}"
-    - "{{ pdfding_config_path }}"
+    - "{{ pdfding_db_path }}"
+    - "{{ pdfding_media_path }}"
 
 - name: Ensure PdfDing support files installed
   ansible.builtin.template:

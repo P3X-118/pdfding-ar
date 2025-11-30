@@ -37,11 +37,18 @@
         path: "{{ pdfding_container_image_self_build_src_files_path }}"
         state: absent
 
-    - name: Ensure PdfDing local data path does not exist if empty
+    - name: Ensure PdfDing local database path does not exist if empty
       ansible.builtin.command:
-        cmd: "rmdir {{ pdfding_config_path }}"
-      register: pdfding_config_path_deletion_result
-      changed_when: pdfding_config_path_deletion_result.rc == 0
+        cmd: "rmdir {{ pdfding_db_path }}"
+      register: pdfding_db_path_deletion_result
+      changed_when: pdfding_db_path_deletion_result.rc == 0
+      failed_when: false
+
+    - name: Ensure PdfDing local media files path does not exist if empty
+      ansible.builtin.command:
+        cmd: "rmdir {{ pdfding_media_path }}"
+      register: pdfding_media_path_deletion_result
+      changed_when: pdfding_media_path_deletion_result.rc == 0
       failed_when: false
 
     - name: Ensure PdfDing base path does not exist if empty
@@ -66,20 +73,38 @@
       register: network_deletion_result
       changed_when: pdfding_container_network in network_deletion_result.stdout
 
-- name: Check existence of PdfDing local data path
+- name: Check existence of PdfDing local database path
   ansible.builtin.stat:
-    path: "{{ pdfding_config_path }}"
-  register: pdfding_config_path_stat
+    path: "{{ pdfding_db_path }}"
+  register: pdfding_db_path_stat
 
 # We just want to notify the user. Deleting data is too destructive.
 - name: Notify if PdfDing local data remains
-  when: pdfding_config_path_stat.stat.exists | bool
+  when: pdfding_db_path_stat.stat.exists | bool
   ansible.builtin.set_fact:
     devture_playbook_runtime_messages_list: |
       {{
         devture_playbook_runtime_messages_list | default([])
         +
         [
-          "Note: As the local PdfDing instance has been removed, some old data remains in `" + pdfding_config_path + "`. Feel free to delete it."
+          "Note: As the local PdfDing instance has been removed, some old data remains in `" + pdfding_db_path + "`. Feel free to delete it."
+        ]
+      }}
+
+- name: Check existence of PdfDing local media files path
+  ansible.builtin.stat:
+    path: "{{ pdfding_media_path }}"
+  register: pdfding_media_path_stat
+
+# We just want to notify the user. Deleting data is too destructive.
+- name: Notify if PdfDing local media files remain
+  when: pdfding_media_path_stat.stat.exists | bool
+  ansible.builtin.set_fact:
+    devture_playbook_runtime_messages_list: |
+      {{
+        devture_playbook_runtime_messages_list | default([])
+        +
+        [
+          "Note: As the local PdfDing instance has been removed, some old media files remain in `" + pdfding_media_path + "`. Feel free to delete it."
         ]
       }}
