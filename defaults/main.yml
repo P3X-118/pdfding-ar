@@ -182,7 +182,7 @@ pdfding_systemd_wanted_services_list_auto: []
 pdfding_systemd_wanted_services_list_custom: []
 
 # Specify a database driver to use
-# Valid values: POSTGRES, SQLITE
+# Valid values: postgres, sqlite
 pdfding_database_type: ""
 
 # Specify database configuration
@@ -204,8 +204,8 @@ pdfding_environment_variables_secret_key: ""
 pdfding_environment_variables_disable_user_signup: false
 
 # Specify mailer driver
-# Valid values: CONSOLE, SMTP
-pdfding_environment_variables_email_backend: CONSOLE
+# Valid values: console, smtp
+pdfding_environment_variables_email_backend: console
 
 # Specify SMTP server hostname
 pdfding_environment_variables_smtp_host: ""

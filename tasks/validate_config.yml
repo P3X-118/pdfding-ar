@@ -23,8 +23,8 @@
 - name: Fail if PdfDing database type is invalid
   ansible.builtin.fail:
     msg: >-
-      pdfding_database_type must be 'POSTGRES' or 'SQLITE'.
-  when: "pdfding_database_type not in ['POSTGRES', 'SQLITE']"
+      pdfding_database_type must be 'postgres' or 'sqlite'.
+  when: "pdfding_database_type not in ['postgres', 'sqlite']"
 
 - name: Fail if required PdfDing + Postgres integration settings not defined
   ansible.builtin.fail:
@@ -38,11 +38,11 @@
 - name: Fail if PdfDing server mailer driver is invalid
   ansible.builtin.fail:
     msg: >-
-      pdfding_environment_variables_email_backend must be 'CONSOLE' or 'SMTP'
-  when: "pdfding_environment_variables_email_backend not in ['CONSOLE', 'SMTP']"
+      pdfding_environment_variables_email_backend must be 'console' or 'smtp'
+  when: "pdfding_environment_variables_email_backend not in ['console', 'smtp']"
 
 - name: Run if mailer is set to SMTP
-  when: pdfding_environment_variables_email_backend == 'SMTP'
+  when: pdfding_environment_variables_email_backend == 'smtp'
   block:
     - name: Fail if mailer setting is missing
       ansible.builtin.fail:
