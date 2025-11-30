@@ -16,8 +16,8 @@ pdfding_identifier: pdfding
 pdfding_base_path: "/{{ pdfding_identifier }}"
 pdfding_config_path: "{{ pdfding_base_path }}/config"
 
-# renovate: datasource=docker depName=ghcr.io/pdfding/pdfding
-pdfding_version: v18.10.0
+# renovate: datasource=docker depName=mrmn/pdfding
+pdfding_version: v1.4.1
 
 pdfding_uid: ""
 pdfding_gid: ""
@@ -34,15 +34,15 @@ pdfding_hostname: ""
 # technical limitations.
 pdfding_path_prefix: /
 
-pdfding_container_image: "{{ pdfding_container_image_registry_prefix }}pdfding/pdfding:{{ pdfding_container_image_tag }}"
+pdfding_container_image: "{{ pdfding_container_image_registry_prefix }}mrmn/pdfding:{{ pdfding_container_image_tag }}"
 pdfding_container_image_tag: "{{ pdfding_version }}"
 pdfding_container_image_registry_prefix: "{{ pdfding_container_image_registry_prefix_upstream }}"
 pdfding_container_image_registry_prefix_upstream: "{{ pdfding_container_image_registry_prefix_upstream_default }}"
-pdfding_container_image_registry_prefix_upstream_default: ghcr.io/
+pdfding_container_image_registry_prefix_upstream_default: docker.io/
 pdfding_container_image_force_pull: "{{ pdfding_container_image.endswith(':latest') }}"
 
 pdfding_container_image_self_build: false
-pdfding_container_image_self_build_name: "pdfding/pdfding:{{ pdfding_container_image_self_build_repo_version }}"
+pdfding_container_image_self_build_name: "mrmn/pdfding:{{ pdfding_container_image_self_build_repo_version }}"
 pdfding_container_image_self_build_repo: "https://github.com/mrmn2/PdfDing.git"
 pdfding_container_image_self_build_repo_version: "{{ pdfding_version if pdfding_version != 'latest' else 'main' }}"
 pdfding_container_image_self_build_src_files_path: "{{ pdfding_base_path }}/docker-src"
