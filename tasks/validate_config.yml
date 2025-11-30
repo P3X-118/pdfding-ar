@@ -22,8 +22,8 @@
 - name: Fail if PdfDing database type is invalid
   ansible.builtin.fail:
     msg: >-
-      pdfding_database_type must be 'postgres' or 'sqlite'.
-  when: "pdfding_database_type not in ['postgres', 'sqlite']"
+      pdfding_database_type must be 'POSTGRES' or 'SQLITE'.
+  when: "pdfding_database_type not in ['POSTGRES', 'SQLITE']"
 
 - name: Fail if required PdfDing + Postgres integration settings not defined
   ansible.builtin.fail:

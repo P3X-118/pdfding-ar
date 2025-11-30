@@ -80,6 +80,18 @@ Set `sqlite` to use SQLite. The SQLite database is stored in the directory speci
 
 For other settings, check variables such as `pdfding_database_*` on [`defaults/main.yml`](../defaults/main.yml).
 
+### Setting default theme and color (optional)
+
+You can customize the default theme and its color by adding the following configuration to your `vars.yml` file:
+
+```yaml
+# Valid values: creme, dark, light, creme, system
+pdfding_environment_variables_default_theme: DEFAULT_THEME_HERE
+
+# Valid values: blue, brown, gray, green, orange, pink, red
+pdfding_environment_variables_default_theme_color: DEFAULT_THEME_COLOR_HERE
+```
+
 ### Extending the configuration
 
 There are some additional things you may wish to configure about the component.
@@ -88,7 +100,7 @@ Take a look at:
 
 - [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file. You can override settings (even those that don't have dedicated playbook variables) using the `pdfding_environment_variables_additional_variables` variable
 
-See [the official documentation](https://docs.pdfding.sh/self-hosting/server-setup/#configuration) for a complete list of PdfDing's config options that you could put in `pdfding_environment_variables_additional_variables`.
+See [the official documentation](https://docs.pdfding.com/configuration/) for a complete list of PdfDing's config options that you could put in `pdfding_environment_variables_additional_variables`.
 
 ## Installing
 
@@ -124,7 +136,7 @@ Before registering a user, **make sure to edit `sync_address` on the configurati
 Note that the role is configured to disable user registration by default. To enable it, add the following configuration to your `vars.yml` file:
 
 ```yaml
-pdfding_environment_variables_open_registration: true
+pdfding_environment_variables_disable_user_signup: false
 ```
 
 ## Troubleshooting

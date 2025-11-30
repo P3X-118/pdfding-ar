@@ -182,11 +182,10 @@ pdfding_systemd_wanted_services_list_auto: []
 pdfding_systemd_wanted_services_list_custom: []
 
 # Specify a database driver to use
-# Valid values: postgres, sqlite
+# Valid values: POSTGRES, SQLITE
 pdfding_database_type: ""
 
 # Specify database configuration
-pdfding_database_filename: /config/pdfding.db
 pdfding_database_hostname: ""
 pdfding_database_port: 5432
 pdfding_database_username: pdfding
@@ -195,13 +194,27 @@ pdfding_database_name: pdfding
 
 pdfding_environment_variables_tz: UTC
 
-# Specify the host to listen on
-pdfding_container_http_host: 0.0.0.0
+pdfding_environment_variables_csrf_cookie_secure: true
+
+pdfding_environment_variables_session_cookie_secure: true
 
 # Control if registration is allowed
-pdfding_environment_variables_open_registration: false
+pdfding_environment_variables_disable_user_signup: false
 
-pdfding_environment_variables_rust_log: info,pdfding_server=debug
+# Specify log level
+# Valid values: DEBUG, ERROR, INFO, WARNING
+pdfding_environment_variables_log_level: ERROR
+
+# Control if account creation by users is disabled
+pdfding_environment_variables_disable_user_signup: true
+
+# Specify the default theme
+# Valid values: creme, dark, light, creme, system
+pdfding_environment_variables_default_theme: system
+
+# Specify the default theme color
+# Valid values: blue, brown, gray, green, orange, pink, red
+pdfding_environment_variables_default_theme_color: green
 
 # Additional environment variables.
 pdfding_environment_variables_additional_variables: ""
