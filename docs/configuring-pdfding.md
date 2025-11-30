@@ -20,7 +20,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Setting up PdfDing
 
-This is an [Ansible](https://www.ansible.com/) role which installs an [PdfDing](https://pdfding.sh/) server to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
+This is an [Ansible](https://www.ansible.com/) role which installs [PdfDing](https://www.pdfding.com/) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
 PdfDing is an optional data synchronization server for PdfDing, which replaces your existing shell history with a SQLite database to enable faster history search. The server can synchronize the shell history among your computers in the end-to-end encrypted form.
 

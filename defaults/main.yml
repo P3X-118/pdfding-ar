@@ -8,7 +8,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-# Project source code URL: https://github.com/pdfding/pdfding
+# Project source code URL: https://github.com/mrmn2/PdfDing
 
 pdfding_enabled: true
 
@@ -43,7 +43,7 @@ pdfding_container_image_force_pull: "{{ pdfding_container_image.endswith(':lates
 
 pdfding_container_image_self_build: false
 pdfding_container_image_self_build_name: "pdfding/pdfding:{{ pdfding_container_image_self_build_repo_version }}"
-pdfding_container_image_self_build_repo: "https://github.com/pdfding/pdfding.git"
+pdfding_container_image_self_build_repo: "https://github.com/mrmn2/PdfDing.git"
 pdfding_container_image_self_build_repo_version: "{{ pdfding_version if pdfding_version != 'latest' else 'main' }}"
 pdfding_container_image_self_build_src_files_path: "{{ pdfding_base_path }}/docker-src"
 
