@@ -20,11 +20,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Setting up PdfDing
 
-This is an [Ansible](https://www.ansible.com/) role which installs an [PdfDing](https://atuin.sh/) server to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
+This is an [Ansible](https://www.ansible.com/) role which installs an [PdfDing](https://pdfding.sh/) server to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
 PdfDing is an optional data synchronization server for PdfDing, which replaces your existing shell history with a SQLite database to enable faster history search. The server can synchronize the shell history among your computers in the end-to-end encrypted form.
 
-See the project's [documentation](https://docs.atuin.sh/) to learn what PdfDing does and why it might be useful to you.
+See the project's [documentation](https://docs.pdfding.sh/) to learn what PdfDing does and why it might be useful to you.
 
 ## Prerequisites
 
@@ -41,15 +41,15 @@ To enable the PdfDing with this role, add the following configuration to your `v
 ```yaml
 ########################################################################
 #                                                                      #
-# atuin                                                                #
+# pdfding                                                              #
 #                                                                      #
 ########################################################################
 
-atuin_enabled: true
+pdfding_enabled: true
 
 ########################################################################
 #                                                                      #
-# /atuin                                                               #
+# /pdfding                                                             #
 #                                                                      #
 ########################################################################
 ```
@@ -59,12 +59,12 @@ atuin_enabled: true
 To enable the PdfDing you need to set the hostname as well. To do so, add the following configuration to your `vars.yml` file. Make sure to replace `example.com` with your own value.
 
 ```yaml
-atuin_hostname: "example.com"
+pdfding_hostname: "example.com"
 ```
 
 After adjusting the hostname, make sure to adjust your DNS records to point the domain to your server.
 
-**Note**: hosting the PdfDing under a subpath (by configuring the `atuin_path_prefix` variable) does not seem to be possible due to PdfDing's technical limitations.
+**Note**: hosting the PdfDing under a subpath (by configuring the `pdfding_path_prefix` variable) does not seem to be possible due to PdfDing's technical limitations.
 
 ### Specify database
 
@@ -73,12 +73,12 @@ It is necessary to select database used by PdfDing from Postgres and SQLite.
 To use Postgres, add the following configuration to your `vars.yml` file:
 
 ```yaml
-atuin_database_type: postgres
+pdfding_database_type: postgres
 ```
 
-Set `sqlite` to use SQLite. The SQLite database is stored in the directory specified with `atuin_config_path`.
+Set `sqlite` to use SQLite. The SQLite database is stored in the directory specified with `pdfding_config_path`.
 
-For other settings, check variables such as `atuin_database_*` on [`defaults/main.yml`](../defaults/main.yml).
+For other settings, check variables such as `pdfding_database_*` on [`defaults/main.yml`](../defaults/main.yml).
 
 ### Extending the configuration
 
@@ -86,9 +86,9 @@ There are some additional things you may wish to configure about the component.
 
 Take a look at:
 
-- [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file. You can override settings (even those that don't have dedicated playbook variables) using the `atuin_environment_variables_additional_variables` variable
+- [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file. You can override settings (even those that don't have dedicated playbook variables) using the `pdfding_environment_variables_additional_variables` variable
 
-See [the official documentation](https://docs.atuin.sh/self-hosting/server-setup/#configuration) for a complete list of PdfDing's config options that you could put in `atuin_environment_variables_additional_variables`.
+See [the official documentation](https://docs.pdfding.sh/self-hosting/server-setup/#configuration) for a complete list of PdfDing's config options that you could put in `pdfding_environment_variables_additional_variables`.
 
 ## Installing
 
@@ -104,33 +104,33 @@ If you use the MASH playbook, the shortcut commands with the [`just` program](ht
 
 After running the command for installation, PdfDing becomes available at the specified hostname like `https://example.com`.
 
-To get started, [install PdfDing](https://docs.atuin.sh/guide/installation/) on your local computer if it is not yet available there, and proceed to configure synchronization.
+To get started, [install PdfDing](https://docs.pdfding.sh/guide/installation/) on your local computer if it is not yet available there, and proceed to configure synchronization.
 
 ### Installing PdfDing
 
-To install PdfDing on your local computer, have a look at [this guide](https://docs.atuin.sh/guide/installation/).
+To install PdfDing on your local computer, have a look at [this guide](https://docs.pdfding.sh/guide/installation/).
 
-You also probably wish to import the existing shell history, which requires running a command for it. See [this page](https://docs.atuin.sh/guide/import/) for details about how to do so.
+You also probably wish to import the existing shell history, which requires running a command for it. See [this page](https://docs.pdfding.sh/guide/import/) for details about how to do so.
 
 >[!NOTE]
-> In some cases, you might get the error that `$ATUIN_SESSION` cannot be found in the environment even if the installation script was used. The error can be fixed by [installing the shell plugin](https://docs.atuin.sh/guide/installation/#installing-the-shell-plugin).
+> In some cases, you might get the error that `$ATUIN_SESSION` cannot be found in the environment even if the installation script was used. The error can be fixed by [installing the shell plugin](https://docs.pdfding.sh/guide/installation/#installing-the-shell-plugin).
 
 ### Configuring synchronization
 
-You can consult [this page](https://docs.atuin.sh/guide/sync/) on the documentation about how to configure synchronization.
+You can consult [this page](https://docs.pdfding.sh/guide/sync/) on the documentation about how to configure synchronization.
 
-Before registering a user, **make sure to edit `sync_address` on the configuration file** , so that the local PdfDing instance is pointed to the synchronization server. See [this page](https://docs.atuin.sh/self-hosting/usage/) on the official documentation for details.
+Before registering a user, **make sure to edit `sync_address` on the configuration file** , so that the local PdfDing instance is pointed to the synchronization server. See [this page](https://docs.pdfding.sh/self-hosting/usage/) on the official documentation for details.
 
 Note that the role is configured to disable user registration by default. To enable it, add the following configuration to your `vars.yml` file:
 
 ```yaml
-atuin_environment_variables_open_registration: true
+pdfding_environment_variables_open_registration: true
 ```
 
 ## Troubleshooting
 
-The FAQ page is available at <https://docs.atuin.sh/faq/>.
+The FAQ page is available at <https://docs.pdfding.sh/faq/>.
 
 ### Check the service's logs
 
-You can find the logs in [systemd-journald](https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html) by logging in to the server with SSH and running `journalctl -fu atuin` (or how you/your playbook named the service, e.g. `mash-atuin`).
+You can find the logs in [systemd-journald](https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html) by logging in to the server with SSH and running `journalctl -fu pdfding` (or how you/your playbook named the service, e.g. `mash-pdfding`).

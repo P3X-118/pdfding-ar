@@ -6,27 +6,27 @@
 ---
 - name: Check existence of PdfDing systemd service
   ansible.builtin.stat:
-    path: "{{ devture_systemd_docker_base_systemd_path }}/{{ atuin_identifier }}.service"
-  register: atuin_service_stat
+    path: "{{ devture_systemd_docker_base_systemd_path }}/{{ pdfding_identifier }}.service"
+  register: pdfding_service_stat
 
 - name: Uninstall PdfDing systemd services and files
-  when: atuin_service_stat.stat.exists | bool
+  when: pdfding_service_stat.stat.exists | bool
   block:
     - name: Ensure PdfDing systemd service is stopped
       ansible.builtin.service:
-        name: "{{ atuin_identifier }}"
+        name: "{{ pdfding_identifier }}"
         state: stopped
         enabled: false
         daemon_reload: true
 
     - name: Ensure PdfDing systemd service does not exist
       ansible.builtin.file:
-        path: "{{ devture_systemd_docker_base_systemd_path }}/{{ atuin_identifier }}.service"
+        path: "{{ devture_systemd_docker_base_systemd_path }}/{{ pdfding_identifier }}.service"
         state: absent
 
     - name: Ensure PdfDing support files do not exist
       ansible.builtin.file:
-        path: "{{ atuin_base_path }}/{{ item }}"
+        path: "{{ pdfding_base_path }}/{{ item }}"
         state: absent
       with_items:
         - env
@@ -34,27 +34,27 @@
 
     - name: Ensure PdfDing image source files path does not exist
       ansible.builtin.file:
-        path: "{{ atuin_container_image_self_build_src_files_path }}"
+        path: "{{ pdfding_container_image_self_build_src_files_path }}"
         state: absent
 
     - name: Ensure PdfDing local data path does not exist if empty
       ansible.builtin.command:
-        cmd: "rmdir {{ atuin_config_path }}"
-      register: atuin_config_path_deletion_result
-      changed_when: atuin_config_path_deletion_result.rc == 0
+        cmd: "rmdir {{ pdfding_config_path }}"
+      register: pdfding_config_path_deletion_result
+      changed_when: pdfding_config_path_deletion_result.rc == 0
       failed_when: false
 
     - name: Ensure PdfDing base path does not exist if empty
       ansible.builtin.command:
-        cmd: "rmdir {{ atuin_base_path }}"
-      register: atuin_base_path_deletion_result
-      changed_when: atuin_base_path_deletion_result.rc == 0
+        cmd: "rmdir {{ pdfding_base_path }}"
+      register: pdfding_base_path_deletion_result
+      changed_when: pdfding_base_path_deletion_result.rc == 0
       failed_when: false
 
     - name: Ensure PdfDing container network does not exist via community.docker.docker_network
       when: devture_systemd_docker_base_container_network_creation_method == 'ansible-module'
       community.docker.docker_network:
-        name: "{{ atuin_container_network }}"
+        name: "{{ pdfding_container_network }}"
         state: absent
 
     - name: Ensure PdfDing container network does not exist via ansible.builtin.command
@@ -62,24 +62,24 @@
       ansible.builtin.command:
         cmd: >-
           {{ devture_systemd_docker_base_host_command_docker }} network rm
-          {{ atuin_container_network }}
+          {{ pdfding_container_network }}
       register: network_deletion_result
-      changed_when: atuin_container_network in network_deletion_result.stdout
+      changed_when: pdfding_container_network in network_deletion_result.stdout
 
 - name: Check existence of PdfDing local data path
   ansible.builtin.stat:
-    path: "{{ atuin_config_path }}"
-  register: atuin_config_path_stat
+    path: "{{ pdfding_config_path }}"
+  register: pdfding_config_path_stat
 
 # We just want to notify the user. Deleting data is too destructive.
 - name: Notify if PdfDing local data remains
-  when: atuin_config_path_stat.stat.exists | bool
+  when: pdfding_config_path_stat.stat.exists | bool
   ansible.builtin.set_fact:
     devture_playbook_runtime_messages_list: |
       {{
         devture_playbook_runtime_messages_list | default([])
         +
         [
-          "Note: As the local PdfDing instance has been removed, some old data remains in `" + atuin_config_path + "`. Feel free to delete it."
+          "Note: As the local PdfDing instance has been removed, some old data remains in `" + pdfding_config_path + "`. Feel free to delete it."
         ]
       }}

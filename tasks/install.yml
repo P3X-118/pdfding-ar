@@ -9,33 +9,33 @@
     path: "{{ item }}"
     state: directory
     mode: "0750"
-    owner: "{{ atuin_uid }}"
-    group: "{{ atuin_gid }}"
+    owner: "{{ pdfding_uid }}"
+    group: "{{ pdfding_gid }}"
   with_items:
-    - "{{ atuin_base_path }}"
-    - "{{ atuin_config_path }}"
+    - "{{ pdfding_base_path }}"
+    - "{{ pdfding_config_path }}"
 
 - name: Ensure PdfDing support files installed
   ansible.builtin.template:
     src: "{{ role_path }}/templates/{{ item }}.j2"
-    dest: "{{ atuin_base_path }}/{{ item }}"
+    dest: "{{ pdfding_base_path }}/{{ item }}"
     mode: "0640"
-    owner: "{{ atuin_uid }}"
-    group: "{{ atuin_gid }}"
+    owner: "{{ pdfding_uid }}"
+    group: "{{ pdfding_gid }}"
   with_items:
     - env
     - labels
 
 - name: Run if self-building of PdfDing container image is not enabled
-  when: "not atuin_container_image_self_build | bool"
+  when: "not pdfding_container_image_self_build | bool"
   block:
     - name: Ensure PdfDing container image is pulled via community.docker.docker_image
       when: devture_systemd_docker_base_container_image_pull_method == 'ansible-module'
       community.docker.docker_image:
-        name: "{{ atuin_container_image }}"
+        name: "{{ pdfding_container_image }}"
         source: "{{ 'pull' if ansible_version.major > 2 or ansible_version.minor > 7 else omit }}"
-        force_source: "{{ atuin_container_image_force_pull if ansible_version.major > 2 or ansible_version.minor >= 8 else omit }}"
-        force: "{{ omit if ansible_version.major > 2 or ansible_version.minor >= 8 else atuin_container_image_force_pull }}"
+        force_source: "{{ pdfding_container_image_force_pull if ansible_version.major > 2 or ansible_version.minor >= 8 else omit }}"
+        force: "{{ omit if ansible_version.major > 2 or ansible_version.minor >= 8 else pdfding_container_image_force_pull }}"
       register: result
       retries: "{{ devture_playbook_help_container_retries_count }}"
       delay: "{{ devture_playbook_help_container_retries_delay }}"
@@ -44,7 +44,7 @@
     - name: Ensure PdfDing container image is pulled via ansible.builtin.command
       when: devture_systemd_docker_base_container_image_pull_method == 'command'
       ansible.builtin.command:
-        cmd: "{{ devture_systemd_docker_base_host_command_docker }} pull {{ atuin_container_image }}"
+        cmd: "{{ devture_systemd_docker_base_host_command_docker }} pull {{ pdfding_container_image }}"
       register: result
       retries: "{{ devture_playbook_help_container_retries_count }}"
       delay: "{{ devture_playbook_help_container_retries_delay }}"
@@ -52,25 +52,25 @@
       changed_when: "'Downloaded newer image' in result.stdout"
 
 - name: Run if self-building of PdfDing container image is enabled
-  when: "atuin_container_image_self_build | bool"
+  when: "pdfding_container_image_self_build | bool"
   block:
     - name: Ensure PdfDing repository is present on self-build
       ansible.builtin.git:
-        repo: "{{ atuin_container_image_self_build_repo }}"
-        version: "{{ atuin_container_image_self_build_repo_version }}"
-        dest: "{{ atuin_container_image_self_build_src_files_path }}"
+        repo: "{{ pdfding_container_image_self_build_repo }}"
+        version: "{{ pdfding_container_image_self_build_repo_version }}"
+        dest: "{{ pdfding_container_image_self_build_src_files_path }}"
         force: "yes"
-      register: atuin_git_pull_results
+      register: pdfding_git_pull_results
 
     - name: Ensure PdfDing container image is built
       community.docker.docker_image:
-        name: "{{ atuin_container_image_self_build_name }}"
+        name: "{{ pdfding_container_image_self_build_name }}"
         source: build
-        force_source: "{{ atuin_git_pull_results.changed if ansible_version.major > 2 or ansible_version.minor >= 8 else omit }}"
-        force: "{{ omit if ansible_version.major > 2 or ansible_version.minor >= 8 else atuin_git_pull_results.changed }}"
+        force_source: "{{ pdfding_git_pull_results.changed if ansible_version.major > 2 or ansible_version.minor >= 8 else omit }}"
+        force: "{{ omit if ansible_version.major > 2 or ansible_version.minor >= 8 else pdfding_git_pull_results.changed }}"
         build:
           dockerfile: Dockerfile
-          path: "{{ atuin_container_image_self_build_src_files_path }}"
+          path: "{{ pdfding_container_image_self_build_src_files_path }}"
           pull: true
           args:
 
@@ -78,7 +78,7 @@
   when: devture_systemd_docker_base_container_network_creation_method == 'ansible-module'
   community.docker.docker_network:
     enable_ipv6: "{{ devture_systemd_docker_base_ipv6_enabled }}"
-    name: "{{ atuin_container_network }}"
+    name: "{{ pdfding_container_network }}"
     driver: bridge
     driver_options: "{{ devture_systemd_docker_base_container_networks_driver_options }}"
 
@@ -89,13 +89,13 @@
       {{ devture_systemd_docker_base_host_command_docker }} network create
       {% if devture_systemd_docker_base_ipv6_enabled %}--ipv6{% endif %}
       {{ devture_systemd_docker_base_container_networks_driver_options_string }}
-      {{ atuin_container_network }}
+      {{ pdfding_container_network }}
   register: network_creation_result
   changed_when: network_creation_result.rc == 0
   failed_when: network_creation_result.rc != 0 and 'already exists' not in network_creation_result.stderr
 
 - name: Ensure PdfDing systemd service is present
   ansible.builtin.template:
-    src: "{{ role_path }}/templates/systemd/atuin.service.j2"
-    dest: "{{ devture_systemd_docker_base_systemd_path }}/{{ atuin_identifier }}.service"
+    src: "{{ role_path }}/templates/systemd/pdfding.service.j2"
+    dest: "{{ devture_systemd_docker_base_systemd_path }}/{{ pdfding_identifier }}.service"
     mode: "0644"

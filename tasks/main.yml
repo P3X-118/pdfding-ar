@@ -5,12 +5,12 @@
 
 ---
 - name: Perform PdfDing installation tasks
-  when: atuin_enabled | bool
+  when: pdfding_enabled | bool
   tags:
     - setup-all
-    - setup-atuin
+    - setup-pdfding
     - install-all
-    - install-atuin
+    - install-pdfding
   block:
     - name: Validate PdfDing configuration
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
@@ -18,10 +18,10 @@
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
 
 - name: Perform PdfDing uninstallation tasks
-  when: not atuin_enabled | bool
+  when: not pdfding_enabled | bool
   tags:
     - setup-all
-    - setup-atuin
+    - setup-pdfding
   block:
     - name: Uninstall PdfDing
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"

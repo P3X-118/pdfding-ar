@@ -12,30 +12,30 @@
       You need to define a required configuration setting (`{{ item }}`).
   when: "lookup('vars', item, default='') | string | length == 0"
   with_items:
-    - atuin_uid
-    - atuin_gid
-    - atuin_hostname
-    - atuin_path_prefix
-    - atuin_container_network
-    - atuin_database_type
+    - pdfding_uid
+    - pdfding_gid
+    - pdfding_hostname
+    - pdfding_path_prefix
+    - pdfding_container_network
+    - pdfding_database_type
 
 - name: Fail if PdfDing database type is invalid
   ansible.builtin.fail:
     msg: >-
-      atuin_database_type must be 'postgres' or 'sqlite'.
-  when: "atuin_database_type not in ['postgres', 'sqlite']"
+      pdfding_database_type must be 'postgres' or 'sqlite'.
+  when: "pdfding_database_type not in ['postgres', 'sqlite']"
 
 - name: Fail if required PdfDing + Postgres integration settings not defined
   ansible.builtin.fail:
     msg: >-
-      You need to define a required configuration setting (`{{ item }}`) when `atuin_database_type` is `postgres`
-  when: "atuin_database_type == 'postgres' and lookup('vars', item, default='') | string | length == 0"
+      You need to define a required configuration setting (`{{ item }}`) when `pdfding_database_type` is `postgres`
+  when: "pdfding_database_type == 'postgres' and lookup('vars', item, default='') | string | length == 0"
   with_items:
-    - atuin_database_hostname
-    - atuin_database_password
+    - pdfding_database_hostname
+    - pdfding_database_password
 
 - name: Run if Traefik is enabled
-  when: atuin_container_labels_traefik_enabled | bool
+  when: pdfding_container_labels_traefik_enabled | bool
   block:
     - name: Fail if Traefik settings required for PdfDing are not defined
       ansible.builtin.fail:
@@ -43,21 +43,21 @@
           You need to define a required configuration setting (`{{ item }}`).
       when: "lookup('vars', item, default='') | string | length == 0"
       with_items:
-        - atuin_container_labels_traefik_hostname
-        - atuin_container_labels_traefik_path_prefix
+        - pdfding_container_labels_traefik_hostname
+        - pdfding_container_labels_traefik_path_prefix
 
-    - name: Fail if atuin_container_labels_traefik_path_prefix is different than /
+    - name: Fail if pdfding_container_labels_traefik_path_prefix is different than /
       ansible.builtin.fail:
         msg: >-
-          atuin_container_labels_traefik_path_prefix (`{{ atuin_container_labels_traefik_path_prefix }}`) must be `/`.
+          pdfding_container_labels_traefik_path_prefix (`{{ pdfding_container_labels_traefik_path_prefix }}`) must be `/`.
           PdfDing does not support hosting under a subpath yet.
-      when: "atuin_container_labels_traefik_path_prefix != '/'"
+      when: "pdfding_container_labels_traefik_path_prefix != '/'"
 
     # We ensure it doesn't end with a slash, because we handle both (slash and no-slash).
-    # Knowing that `atuin_container_labels_traefik_path_prefix` does not end with a slash
+    # Knowing that `pdfding_container_labels_traefik_path_prefix` does not end with a slash
     # ensures we know how to set these routes up without having to do "does it end with a slash" checks elsewhere.
-    - name: Fail if atuin_container_labels_traefik_path_prefix ends with a slash
+    - name: Fail if pdfding_container_labels_traefik_path_prefix ends with a slash
       ansible.builtin.fail:
         msg: >-
-          atuin_container_labels_traefik_path_prefix (`{{ atuin_container_labels_traefik_path_prefix }}`) must either be `/` or not end with a slash (e.g. `/atuin`).
-      when: "atuin_container_labels_traefik_path_prefix != '/' and atuin_container_labels_traefik_path_prefix[-1] == '/'"
+          pdfding_container_labels_traefik_path_prefix (`{{ pdfding_container_labels_traefik_path_prefix }}`) must either be `/` or not end with a slash (e.g. `/pdfding`).
+      when: "pdfding_container_labels_traefik_path_prefix != '/' and pdfding_container_labels_traefik_path_prefix[-1] == '/'"

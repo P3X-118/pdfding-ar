@@ -5,55 +5,55 @@ SPDX-FileCopyrightText: 2025 Suguru Hirahara
 SPDX-License-Identifier: AGPL-3.0-or-later
 #}
 
-{% if atuin_container_labels_traefik_enabled %}
+{% if pdfding_container_labels_traefik_enabled %}
 traefik.enable=true
 
-{% if atuin_container_labels_traefik_docker_network %}
-traefik.docker.network={{ atuin_container_labels_traefik_docker_network }}
+{% if pdfding_container_labels_traefik_docker_network %}
+traefik.docker.network={{ pdfding_container_labels_traefik_docker_network }}
 {% endif %}
 
 {% set middlewares = [] %}
 
-{% if atuin_container_labels_traefik_path_prefix != '/' %}
-traefik.http.middlewares.{{ atuin_identifier }}-slashless-redirect.redirectregex.regex=^({{ atuin_container_labels_traefik_path_prefix | quote }})$
-traefik.http.middlewares.{{ atuin_identifier }}-slashless-redirect.redirectregex.replacement=${1}/
-{% set middlewares = middlewares + [atuin_identifier + '-slashless-redirect'] %}
+{% if pdfding_container_labels_traefik_path_prefix != '/' %}
+traefik.http.middlewares.{{ pdfding_identifier }}-slashless-redirect.redirectregex.regex=^({{ pdfding_container_labels_traefik_path_prefix | quote }})$
+traefik.http.middlewares.{{ pdfding_identifier }}-slashless-redirect.redirectregex.replacement=${1}/
+{% set middlewares = middlewares + [pdfding_identifier + '-slashless-redirect'] %}
 {% endif %}
 
-{% if atuin_container_labels_traefik_path_prefix != '/' %}
-traefik.http.middlewares.{{ atuin_identifier }}-strip-prefix.stripprefix.prefixes={{ atuin_container_labels_traefik_path_prefix }}
-{% set middlewares = middlewares + [atuin_identifier + '-strip-prefix'] %}
+{% if pdfding_container_labels_traefik_path_prefix != '/' %}
+traefik.http.middlewares.{{ pdfding_identifier }}-strip-prefix.stripprefix.prefixes={{ pdfding_container_labels_traefik_path_prefix }}
+{% set middlewares = middlewares + [pdfding_identifier + '-strip-prefix'] %}
 {% endif %}
 
-{% if atuin_container_labels_traefik_additional_request_headers.keys() | length > 0 %}
-{% for name, value in atuin_container_labels_traefik_additional_request_headers.items() %}
-traefik.http.middlewares.{{ atuin_identifier }}-add-request-headers.headers.customrequestheaders.{{ name }}={{ value }}
+{% if pdfding_container_labels_traefik_additional_request_headers.keys() | length > 0 %}
+{% for name, value in pdfding_container_labels_traefik_additional_request_headers.items() %}
+traefik.http.middlewares.{{ pdfding_identifier }}-add-request-headers.headers.customrequestheaders.{{ name }}={{ value }}
 {% endfor %}
-{% set middlewares = middlewares + [atuin_identifier + '-add-request-headers'] %}
+{% set middlewares = middlewares + [pdfding_identifier + '-add-request-headers'] %}
 {% endif %}
 
-{% if atuin_container_labels_traefik_additional_response_headers.keys() | length > 0 %}
-{% for name, value in atuin_container_labels_traefik_additional_response_headers.items() %}
-traefik.http.middlewares.{{ atuin_identifier }}-add-response-headers.headers.customresponseheaders.{{ name }}={{ value }}
+{% if pdfding_container_labels_traefik_additional_response_headers.keys() | length > 0 %}
+{% for name, value in pdfding_container_labels_traefik_additional_response_headers.items() %}
+traefik.http.middlewares.{{ pdfding_identifier }}-add-response-headers.headers.customresponseheaders.{{ name }}={{ value }}
 {% endfor %}
-{% set middlewares = middlewares + [atuin_identifier + '-add-response-headers'] %}
+{% set middlewares = middlewares + [pdfding_identifier + '-add-response-headers'] %}
 {% endif %}
 
-traefik.http.routers.{{ atuin_identifier }}.rule={{ atuin_container_labels_traefik_rule }}
-{% if atuin_container_labels_traefik_priority | int > 0 %}
-traefik.http.routers.{{ atuin_identifier }}.priority={{ atuin_container_labels_traefik_priority }}
+traefik.http.routers.{{ pdfding_identifier }}.rule={{ pdfding_container_labels_traefik_rule }}
+{% if pdfding_container_labels_traefik_priority | int > 0 %}
+traefik.http.routers.{{ pdfding_identifier }}.priority={{ pdfding_container_labels_traefik_priority }}
 {% endif %}
-traefik.http.routers.{{ atuin_identifier }}.service={{ atuin_identifier }}
+traefik.http.routers.{{ pdfding_identifier }}.service={{ pdfding_identifier }}
 {% if middlewares | length > 0 %}
-traefik.http.routers.{{ atuin_identifier }}.middlewares={{ middlewares | join(',') }}
+traefik.http.routers.{{ pdfding_identifier }}.middlewares={{ middlewares | join(',') }}
 {% endif %}
-traefik.http.routers.{{ atuin_identifier }}.entrypoints={{ atuin_container_labels_traefik_entrypoints }}
-traefik.http.routers.{{ atuin_identifier }}.tls={{ atuin_container_labels_traefik_tls | to_json }}
-{% if atuin_container_labels_traefik_tls %}
-traefik.http.routers.{{ atuin_identifier }}.tls.certResolver={{ atuin_container_labels_traefik_tls_certResolver }}
-{% endif %}
-
-traefik.http.services.{{ atuin_identifier }}.loadbalancer.server.port={{ atuin_container_http_port }}
+traefik.http.routers.{{ pdfding_identifier }}.entrypoints={{ pdfding_container_labels_traefik_entrypoints }}
+traefik.http.routers.{{ pdfding_identifier }}.tls={{ pdfding_container_labels_traefik_tls | to_json }}
+{% if pdfding_container_labels_traefik_tls %}
+traefik.http.routers.{{ pdfding_identifier }}.tls.certResolver={{ pdfding_container_labels_traefik_tls_certResolver }}
 {% endif %}
 
-{{ atuin_container_labels_additional_labels }}
+traefik.http.services.{{ pdfding_identifier }}.loadbalancer.server.port={{ pdfding_container_http_port }}
+{% endif %}
+
+{{ pdfding_container_labels_additional_labels }}
