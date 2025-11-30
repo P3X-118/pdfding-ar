@@ -118,6 +118,14 @@ See [this page](https://docs.pdfding.com/configuration/email/) on the official d
 >[!NOTE]
 > Without setting an authentication method such as DKIM, SPF, and DMARC for your hostname, emails are most likely to be quarantined as spam at recipient's mail servers. If you have set up a mail server with the [MASH project's exim-relay Ansible role](https://github.com/mother-of-all-self-hosting/ansible-role-exim-relay), you can enable DKIM signing with it. Refer [its documentation](https://github.com/mother-of-all-self-hosting/ansible-role-exim-relay/blob/main/docs/configuring-exim-relay.md#enable-dkim-support-optional) for details.
 
+### Enabling / disabling mail address verification
+
+By default the role is configured to set up the service so that it will require users to verify email address to activate accounts. To make it unnecessary, add the following configuration to your `vars.yml` file:
+
+```yaml
+pdfding_environment_variables_account_email_verification: false
+```
+
 ### Setting default theme and color (optional)
 
 You can customize the default theme and its color by adding the following configuration to your `vars.yml` file:
