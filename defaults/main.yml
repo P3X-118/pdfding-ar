@@ -192,6 +192,7 @@ pdfding_database_username: pdfding
 pdfding_database_password: ""
 pdfding_database_name: pdfding
 
+# Specify the timezone
 pdfding_environment_variables_tz: UTC
 
 pdfding_environment_variables_csrf_cookie_secure: true
