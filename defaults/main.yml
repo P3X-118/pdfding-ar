@@ -112,12 +112,15 @@ pdfding_container_labels_traefik_additional_response_headers_custom: {}
 
 # pdfding_container_labels_additional_labels contains a multiline string with additional labels to add to the container label file.
 # See `../templates/labels.j2` for details.
+# To add your own custom labels, use `pdfding_container_labels_additional_labels_custom`
 #
 # Example:
-# pdfding_container_labels_additional_labels: |
+# pdfding_container_labels_additional_labels_custom: |
 #   my.label=1
 #   another.label="here"
-pdfding_container_labels_additional_labels: ""
+pdfding_container_labels_additional_labels: "{{ pdfding_container_labels_additional_labels_auto | combine(pdfding_container_labels_additional_labels_custom) }}"
+pdfding_container_labels_additional_labels_auto: {}
+pdfding_container_labels_additional_labels_custom: {}
 
 # A list of extra arguments to pass to the container (`docker run` command)
 pdfding_container_extra_arguments: "{{ pdfding_container_extra_arguments_auto + pdfding_container_extra_arguments_custom }}"
