@@ -28,7 +28,7 @@ pdfding_scheme: https
 # The hostname at which PdfDing is served.
 pdfding_hostname: ""
 
-# The path at which PdfDing is exposed.
+# The path at which PdfDing is served.
 # This value must either be `/` or not end with a slash (e.g. `/pdfding`).
 #
 # Hosting PdfDing under a subpath does not seem to be possible due to PdfDing's
