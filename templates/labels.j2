@@ -56,4 +56,6 @@ traefik.http.routers.{{ pdfding_identifier }}.tls.certResolver={{ pdfding_contai
 traefik.http.services.{{ pdfding_identifier }}.loadbalancer.server.port={{ pdfding_container_http_port }}
 {% endif %}
 
-{{ pdfding_container_labels_additional_labels }}
+{% for arg in pdfding_container_labels_additional_labels %}
+{{ arg }}
+{% endfor %}

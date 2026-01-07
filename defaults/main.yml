@@ -116,11 +116,11 @@ pdfding_container_labels_traefik_additional_response_headers_custom: {}
 #
 # Example:
 # pdfding_container_labels_additional_labels_custom: |
-#   my.label=1
-#   another.label="here"
-pdfding_container_labels_additional_labels: "{{ pdfding_container_labels_additional_labels_auto | combine(pdfding_container_labels_additional_labels_custom) }}"
-pdfding_container_labels_additional_labels_auto: {}
-pdfding_container_labels_additional_labels_custom: {}
+#   - my.label=1
+#   - another.label="here"
+pdfding_container_labels_additional_labels: "{{ pdfding_container_labels_additional_labels_auto + pdfding_container_labels_additional_labels_custom }}"
+pdfding_container_labels_additional_labels_auto: []
+pdfding_container_labels_additional_labels_custom: []
 
 # A list of extra arguments to pass to the container (`docker create` command)
 pdfding_container_extra_arguments: "{{ pdfding_container_extra_arguments_auto + pdfding_container_extra_arguments_custom }}"
