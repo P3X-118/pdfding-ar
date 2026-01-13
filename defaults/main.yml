@@ -78,7 +78,7 @@ pdfding_container_additional_volumes_custom: []
 # pdfding_container_labels_traefik_enabled controls whether labels to assist a Traefik reverse-proxy will be attached to the container.
 # See `../templates/labels.j2` for details.
 #
-# To inject your own other container labels, see `pdfding_container_labels_additional_labels`.
+# To inject your own other container labels, see `pdfding_container_labels_additional_labels_custom`.
 pdfding_container_labels_traefik_enabled: true
 pdfding_container_labels_traefik_docker_network: "{{ pdfding_container_network }}"
 pdfding_container_labels_traefik_hostname: "{{ pdfding_hostname }}"
