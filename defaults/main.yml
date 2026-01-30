@@ -18,7 +18,7 @@ pdfding_db_path: "{{ pdfding_base_path }}/db"
 pdfding_media_path: "{{ pdfding_base_path }}/media"
 
 # renovate: datasource=docker depName=mrmn/pdfding
-pdfding_version: v1.4.1
+pdfding_version: v1.5.0
 
 pdfding_uid: ""
 pdfding_gid: ""
