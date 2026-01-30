@@ -148,7 +148,7 @@ pdfding_environment_variables_default_theme_color: DEFAULT_THEME_COLOR_HERE
 
 ### Extending the configuration
 
-There are some additional things you may wish to configure about the component.
+There are some additional things you may wish to configure about the service.
 
 Take a look at:
 
